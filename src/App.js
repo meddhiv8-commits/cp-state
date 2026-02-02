@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { Component } from 'react'
+import Person from './component/Profiile'
+import { Button } from 'react-bootstrap'
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default class App extends Component {
+constructor(props) {
+    super(props);
+    this.state = {
+      show: true,
+    };
+  }
+toggleShow = () => {
+  this.setState({show: !this.state.show})
+}
+  render() {
+    //  console.log(this.state.show)
+    return (
+      <>
+        { this.state.show && <Person /> }
+        <div className="d-flex justify-content-center mt-3">
+        
+          <Button
+          onClick={() => this.toggleShow()}
+          variant="success">
+            {this.state.show ? 'hide' : 'show'} 
+          </Button>
+        </div>
+      </>
+    );
+  }
 }
 
-export default App;
